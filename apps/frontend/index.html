@@ -1,26 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>SpecPilot</title>
-    <base href="/" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/src/styles.css" />
-    <!-- Anti-FOUC: apply theme class before first paint -->
-    <script>
-      (function () {
-        var stored = localStorage.getItem('ticket-tdd-theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var isDark =
-          stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
-        if (isDark) document.documentElement.classList.add('dark');
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <title>SpecPilot</title>
+  <base href="/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <!-- Anti-FOUC: apply theme class before first paint -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('ticket-tdd-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark =
+        stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SZ118FKLXH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-SZ118FKLXH');
+  </script>
+</body>
+
 </html>
